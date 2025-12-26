@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Order</title>
+</head>
+<body>
+<h2>Online Food Order</h2>
+<script>
+
+
+// 1. Store Order Details
+let order = {
+    restaurantName: "Spicy Hub",
+    orderNumber: 1025,
+    items: ["Burger", "French Fries", "Coke"],
+    totalPrice: 350,
+    isDelivered: false
+};
+
+// 2. Display Order Summary
+function displayOrderDetails() {
+    document.write("<h3>Order Summary</h3>");
+    document.write("Restaurant Name: " + order.restaurantName + "<br>");
+    document.write("Order Number: " + order.orderNumber + "<br>");
+    document.write("Food Items: " + order.items.join(", ") + "<br>");
+    document.write("Total Price: ₹" + order.totalPrice + "<br>");
+    document.write("Delivered: " + (order.isDelivered ? "Yes" : "No") + "<br><hr>");
+}
+
+// 3. Add Food Item
+function addItem(itemName, price) {
+    order.items.push(itemName);
+    order.totalPrice += price;
+    document.write(itemName + " added to order.<br><br>");
+}
+
+// 4. Remove Food Item
+function removeItem(itemName, price) {
+    let index = order.items.indexOf(itemName);
+    if (index !== -1) {
+        order.items.splice(index, 1);
+        order.totalPrice -= price;
+        document.write(itemName + " removed from order.<br><br>");
+    } else {
+        document.write(itemName + " not found in order.<br><br>");
+    }
+}
+
+// 5. Update Delivery Status
+function updateDeliveryStatus() {
+    order.isDelivered = true;
+    document.write("Order Delivered Successfully!<br><br>");
+}
+
+// ---------------- Execution ----------------
+
+displayOrderDetails();
+
+addItem("Pizza", 150);
+displayOrderDetails();
+
+removeItem("Coke", 50);
+displayOrderDetails();
+
+updateDeliveryStatus();
+displayOrderDetails();
+
+</script>
+
+</body>
+</html>
+
+
+    </script>
+
+
+</body>
+</html>

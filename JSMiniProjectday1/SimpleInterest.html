@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Interest Calculator</title>
+</head>
+<body>
+    <script>
+    // Input
+    let principal = parseFloat(prompt("Enter the Principal Amount:"));
+    let rate = parseFloat(prompt("Enter the Rate of Interest (%):"));
+    let time = parseFloat(prompt("Enter the Time (in years):"));
+
+    // Calculation
+    let simpleInterest = (principal * rate * time) / 100;
+    let totalAmount = principal + simpleInterest;
+
+    // Output
+    alert(
+        "Simple Interest Calculator\n\n" +
+        "Principal Amount: " + principal + "\n" +
+        "Rate of Interest: " + rate + "%\n" +
+        "Time: " + time + " years\n\n" +
+        "Simple Interest: " + simpleInterest + "\n" +
+        "Total Amount Payable: " + totalAmount
+    );
+</script>
+</body>
+</html>

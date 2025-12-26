@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Quiz System</title>
+</head>
+<body>
+    <script>
+    const quiz = [
+        {
+            question: "What is the capital of India?",
+            options: ["Mumbai", "Delhi", "Chennai", "Kolkata"],
+            correctAnswer: "Delhi"
+        },
+        {
+            question: "Which language is used for web development?",
+            options: ["Python", "Java", "JavaScript", "C++"],
+            correctAnswer: "JavaScript"
+        }
+    ];
+
+    let score = 0;
+
+    document.write("<h2>Online Quiz</h2><hr>");
+
+    for (let i = 0; i < quiz.length; i++) {
+
+        // Display question
+        document.write("<p><b>" + quiz[i].question + "</b></p>");
+
+        // Display options
+        for (let j = 0; j < quiz[i].options.length; j++) {
+            document.write((j + 1) + ". " + quiz[i].options[j] + "<br>");
+        }
+
+        // Get user input
+        let userChoice = prompt(
+            quiz[i].question + "\n\n" +
+            "1. " + quiz[i].options[0] + "\n" +
+            "2. " + quiz[i].options[1] + "\n" +
+            "3. " + quiz[i].options[2] + "\n" +
+            "4. " + quiz[i].options[3] + "\n\n" +
+            "Enter option number (1-4):"
+        );
+
+        // Convert option number to actual answer
+        let userAnswer = quiz[i].options[userChoice - 1];
+
+        // Validate answer
+        let isCorrect = userAnswer === quiz[i].correctAnswer;
+
+        if (isCorrect) {
+            score++;
+        }
+
+        // Display result
+        document.write("<p>Your Answer: " + userAnswer + "</p>");
+        document.write("<p>Correct Answer: " + quiz[i].correctAnswer + "</p>");
+        document.write("<p>Result: " + (isCorrect ? "Correct ✅" : "Wrong ❌") + "</p>");
+        document.write("<hr>");
+    }
+
+    document.write("<h3>Final Score: " + score + " / " + quiz.length + "</h3>");
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+

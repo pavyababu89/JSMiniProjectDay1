@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E commerce Shopping cart</title>
+</head>
+<body>
+    <script>
+    // Shopping Cart Array
+    let cart = [];
+
+    // Add product to cart
+    function addToCart(productName, price, quantity) {
+        let product = {
+            name: productName,
+            price: price,
+            quantity: quantity
+        };
+        cart.push(product);
+    }
+
+    // Calculate total price
+    function calculateTotal() {
+        let total = 0;
+        for (let item of cart) {
+            total += item.price * item.quantity;
+        }
+        return total;
+    }
+
+    // Display cart details
+    function displayCart() {
+        document.write("<h2>🛒 Shopping Cart Details</h2>");
+        document.write("<hr>");
+
+        for (let item of cart) {
+            document.write(
+                "<p>Product: " + item.name +
+                " | Price: ₹" + item.price +
+                " | Quantity: " + item.quantity +
+                "</p>"
+            );
+        }
+
+        document.write("<hr>");
+        document.write("<h3>Total Amount: ₹" + calculateTotal() + "</h3>");
+    }
+
+    // Add items
+    addToCart("Laptop", 55000, 1);
+    addToCart("Mouse", 500, 2);
+    addToCart("Keyboard", 1500, 1);
+
+    // Display cart
+    displayCart();
+</script>
+
+</body>
+</html>
